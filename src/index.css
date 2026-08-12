@@ -1,0 +1,435 @@
+@import "tailwindcss";
+
+@keyframes shimmer-border {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes border-shimmer {
+  0%, 100% {
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 4px rgba(56, 189, 248, 0.15);
+  }
+  50% {
+    border-color: rgba(56, 189, 248, 0.95);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes target-ripple {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes subtle-breathing {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0px rgba(56, 189, 248, 0);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-6px);
+  }
+  40%, 80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-shimmer-border {
+  animation: border-shimmer 2.8s ease-in-out infinite !important;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3s ease-in-out infinite !important;
+}
+
+.animate-target-ripple {
+  animation: target-ripple 2.2s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+  overflow: visible !important;
+}
+
+.animate-subtle-breathing {
+  animation: subtle-breathing 3.5s ease-in-out infinite !important;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes portal-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-portal-ripple {
+  animation: portal-ripple 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.15);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px) scale(0.9);
+  }
+}
+
+.animate-float-up-pop {
+  animation: float-up-fade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes arcade-shake-glitch {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-6px, 2px) rotate(-1.5deg); }
+  30% { transform: translate(6px, -2px) rotate(1.5deg); }
+  45% { transform: translate(-5px, -1px) rotate(-1deg); }
+  60% { transform: translate(5px, 2px) rotate(1deg); }
+  75% { transform: translate(-3px, 1px) rotate(-0.5deg); }
+}
+
+.animate-arcade-shake {
+  animation: arcade-shake-glitch 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes flame-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 16px rgba(239, 68, 68, 0.9));
+  }
+}
+
+.animate-flame-pulse {
+  animation: flame-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes scanline-roll {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.retro-crt-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.28) 50%,
+    rgba(0, 0, 0, 0.28)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.retro-scanline-bar {
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(56, 189, 248, 0),
+    rgba(56, 189, 248, 0.15) 50%,
+    rgba(56, 189, 248, 0)
+  );
+  animation: scanline-roll 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Slim custom scrollbar for quiz questions & options */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   UNIFIED SOFT LIGHT MODE THEME SYSTEM (.light-ui)
+   ========================================================================== */
+.light-ui {
+  color-scheme: light;
+  background-color: #f1f5f9 !important; /* slate-100 */
+  color: #0f172a !important; /* slate-900 */
+}
+
+/* 1. Header, Sidebars & Top Navigation */
+.light-ui header,
+.light-ui aside {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+/* 2. Main Canvas Center Container */
+.light-ui main {
+  background-color: #e2e8f0 !important; /* soft canvas gray */
+}
+
+/* 3. Panel Cards & Sub-inspector Boxes */
+.light-ui .bg-slate-900,
+.light-ui .bg-slate-950,
+.light-ui .bg-slate-850,
+.light-ui .bg-slate-900\/80,
+.light-ui .bg-slate-900\/90,
+.light-ui .bg-slate-900\/95,
+.light-ui .bg-slate-950\/80 {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+.light-ui .bg-slate-800,
+.light-ui .bg-slate-800\/80,
+.light-ui .bg-slate-800\/90,
+.light-ui .bg-slate-800\/50,
+.light-ui .bg-slate-800\/60,
+.light-ui .bg-slate-800\/70,
+.light-ui .bg-slate-800\/30 {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+/* 4. Borders */
+.light-ui .border-slate-800,
+.light-ui .border-slate-700,
+.light-ui .border-slate-700\/80,
+.light-ui .border-slate-700\/70,
+.light-ui .border-slate-800\/80 {
+  border-color: #e2e8f0 !important;
+}
+
+/* 5. Text & Typography Overrides */
+.light-ui .text-slate-100,
+.light-ui .text-slate-200 {
+  color: #0f172a !important;
+}
+
+.light-ui .text-slate-300,
+.light-ui .text-slate-400 {
+  color: #334155 !important;
+}
+
+.light-ui .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Maintain crisp white text for solid action buttons */
+.light-ui .bg-purple-600,
+.light-ui .bg-purple-700,
+.light-ui .bg-indigo-600,
+.light-ui .bg-indigo-700,
+.light-ui .bg-emerald-600,
+.light-ui .bg-emerald-700,
+.light-ui .bg-teal-600,
+.light-ui .bg-rose-600,
+.light-ui .bg-blue-600,
+.light-ui .bg-sky-600 {
+  color: #ffffff !important;
+}
+
+/* Soft light mode container cards for dark color boxes */
+.light-ui .bg-purple-950,
+.light-ui .bg-purple-900,
+.light-ui .bg-purple-950\/80,
+.light-ui .bg-purple-950\/90,
+.light-ui .bg-purple-900\/80,
+.light-ui .bg-purple-950\/30,
+.light-ui .bg-purple-950\/40 {
+  background-color: #f3e8ff !important;
+  border-color: #d8b4fe !important;
+  color: #581c87 !important;
+}
+
+.light-ui .bg-indigo-950,
+.light-ui .bg-indigo-900,
+.light-ui .bg-indigo-950\/80,
+.light-ui .bg-indigo-900\/80,
+.light-ui .bg-indigo-950\/30,
+.light-ui .bg-indigo-950\/40 {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+  color: #1e1b4b !important;
+}
+
+.light-ui .bg-sky-950,
+.light-ui .bg-sky-900,
+.light-ui .bg-sky-950\/80,
+.light-ui .bg-sky-950\/30,
+.light-ui .bg-sky-950\/40 {
+  background-color: #f0f9ff !important;
+  border-color: #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+.light-ui .bg-emerald-950,
+.light-ui .bg-emerald-900,
+.light-ui .bg-emerald-950\/80,
+.light-ui .bg-emerald-950\/30,
+.light-ui .bg-emerald-950\/40 {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #047857 !important;
+}
+
+.light-ui .bg-amber-950,
+.light-ui .bg-amber-900,
+.light-ui .bg-amber-950\/80,
+.light-ui .bg-amber-950\/30,
+.light-ui .bg-amber-950\/40 {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #b45309 !important;
+}
+
+.light-ui .bg-rose-950,
+.light-ui .bg-rose-900,
+.light-ui .bg-rose-950\/80,
+.light-ui .bg-rose-950\/30,
+.light-ui .bg-red-950 {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #be123c !important;
+}
+
+/* Text colors for badges and icons in Light Mode */
+.light-ui .text-indigo-300,
+.light-ui .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+.light-ui .text-emerald-300,
+.light-ui .text-emerald-400 {
+  color: #059669 !important;
+}
+
+.light-ui .text-amber-300,
+.light-ui .text-amber-400 {
+  color: #d97706 !important;
+}
+
+.light-ui .text-sky-300,
+.light-ui .text-sky-400 {
+  color: #0284c7 !important;
+}
+
+.light-ui .text-purple-300,
+.light-ui .text-purple-400 {
+  color: #7e22ce !important;
+}
+
+/* 6. Form Inputs, Selects & Textareas */
+.light-ui input[type="text"],
+.light-ui input[type="number"],
+.light-ui input[type="password"],
+.light-ui textarea,
+.light-ui select {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.light-ui input[type="text"]:focus,
+.light-ui input[type="number"]:focus,
+.light-ui textarea:focus,
+.light-ui select:focus {
+  background-color: #ffffff !important;
+  border-color: #6366f1 !important;
+}
+
+/* 7. Hover States for Neutral Buttons */
+.light-ui .hover\:bg-slate-700:hover,
+.light-ui .hover\:bg-slate-800:hover,
+.light-ui .hover\:bg-slate-700\/50:hover,
+.light-ui .hover\:bg-slate-700\/80:hover,
+.light-ui .hover\:bg-slate-850:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* 8. Popovers, Dropdowns & Modals */
+.light-ui .shadow-2xl,
+.light-ui .shadow-xl,
+.light-ui .shadow-lg {
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 9. Scrollbar for Light Mode */
+.light-ui .custom-scrollbar::-webkit-scrollbar-track,
+.light-ui .scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+.light-ui .custom-scrollbar::-webkit-scrollbar-thumb,
+.light-ui .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+}
+.light-ui .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.light-ui .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+

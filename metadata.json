@@ -1,0 +1,6 @@
+{
+  "name": "Slide Shower",
+  "description": "Authoring tool interaktif untuk merancang media pembelajaran dari slide Canva dengan hotspot, game drag-and-drop, kuis bertema, AI assistant, dan ekspor HTML standalone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
